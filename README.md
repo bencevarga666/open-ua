@@ -1,17 +1,17 @@
-# user-agent-parser
+# open-ua
 
-A full featured, dependency-free user-agent string parser for TypeScript and JavaScript. Pure string in, frozen result out — it never throws, on any input.
+A full featured, dependency-free user-agent string parser for TypeScript and JavaScript. Parse the user agent string and get browser, operating system and device version of the user for free, forever. Pure string in, frozen result out — it never throws, on any input.
 
 ## Installation
 
 ```sh
-npm install user-agent-parser
+npm install open-ua
 ```
 
 ## Usage
 
 ```js
-import { parseUserAgent } from 'user-agent-parser';
+import { parseUserAgent } from 'open-ua';
 
 const result = parseUserAgent(
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
@@ -36,7 +36,7 @@ Output (from the built library, frozen in depth):
 The package ships as CommonJS and works from both `require()` and ESM `import`:
 
 ```js
-const { parseUserAgent } = require('user-agent-parser');
+const { parseUserAgent } = require('open-ua');
 ```
 
 ## API
