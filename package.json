@@ -1,6 +1,6 @@
 {
   "name": "open-ua",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A full featured user-agent string parser library — get browser, operating system and device version of the user for free, forever.",
   "keywords": [
     "npm-package",
