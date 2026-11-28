@@ -1,6 +1,6 @@
 {
   "name": "open-ua",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A full featured user-agent string parser library — get browser, operating system and device version of the user for free, forever.",
   "license": "MIT",
   "main": "dist/index.js",
