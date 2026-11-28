@@ -21,11 +21,16 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
-      # Trusted publishing (OIDC) requires npm >= 11.5.0.
+      # Trusted publishing (OIDC) requires npm >= 11.5.0, staged
+      # publishing requires npm >= 11.15.0.
       - run: npm install -g npm@latest
-      - name: Publish to NPM
+      - name: Stage release on NPM
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        # Staged publishing: the version lands in npm's staging area,
+        # not on the live registry. A maintainer then reviews and
+        # approves it with 2FA (npm stage approve <stage-id>, or the
+        # Staged Packages tab on npmjs.com) before it goes public.
         # No NODE_AUTH_TOKEN: authentication comes from the OIDC
         # trusted-publisher configuration on npmjs.com (owner:
         # bencevarga666, repository: open-ua, workflow: release.yml).
-        run: npm publish
+        run: npm stage publish
